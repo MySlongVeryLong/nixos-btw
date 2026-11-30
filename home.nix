@@ -11,6 +11,7 @@
     ./aerofetch.nix
     ./spicetify.nix
     ./session-variables.nix
+    ./alacritty.nix
   ];
 
   home.username = "slong";
@@ -50,10 +51,9 @@
     gif-for-cli
     magic-wormhole
     netcat
-    hashcat
     net-snmp
     burpsuite
-    
+    alacritty
   ];
 
   # zsh
@@ -78,6 +78,8 @@
       set number
       set relativenumber
       set guicursor=a:block
+      set smartindent
+      set autoindent
     '';
   };
   

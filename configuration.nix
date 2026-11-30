@@ -124,7 +124,7 @@
     libreoffice
     nix-prefetch-github
     inetutils
-    kitty
+    alacritty
     filezilla
     ciscoPacketTracer9
     anki
@@ -132,13 +132,15 @@
     prismlauncher
     obsidian
     zoxide
-    aircrack-ng
     hcxtools
-    seclists
     wireshark
     tree
     quickemu
     quickgui
+    mullvad
+    mullvad-browser
+    tor
+    tor-browser
   ];
 
   nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
@@ -177,8 +179,8 @@
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [22];
-    # Always allow traffic from your Tailscale network
-    trustedInterfaces = ["virbr0" config.services.tailscale.interfaceName];
+    # Always allow traffic from your Tailscale network, plus, other networks
+    trustedInterfaces = ["virbr0" "virbr2" config.services.tailscale.interfaceName];
     # Allow the Tailscale UDP port through the firewall
     allowedUDPPorts = [config.services.tailscale.port];
   };
