@@ -11,7 +11,7 @@
     ./aerofetch.nix
     ./spicetify.nix
     ./session-variables.nix
-    ./alacritty.nix
+    #./alacritty.nix
   ];
 
   home.username = "slong";

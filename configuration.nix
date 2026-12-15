@@ -92,14 +92,12 @@
   };
 
   hardware.graphics = {
-    
     enable = true;
     extraPackages = with pkgs; [
       intel-compute-runtime
       pocl
     ];
-   };
-
+  };
 
   # sysytem wide packages
   environment.systemPackages = with pkgs; [
@@ -138,9 +136,11 @@
     quickemu
     quickgui
     mullvad
-    mullvad-browser
-    tor
+    openssl
     tor-browser
+    remmina
+    nsxiv
+    kdePackages.kleopatra
   ];
 
   nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
@@ -235,4 +235,9 @@
   # gamemode
   programs.gamemode.enable = true;
   programs.steam.gamescopeSession.enable = true;
+
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-curses;
+  };
 }
