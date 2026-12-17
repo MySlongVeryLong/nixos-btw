@@ -12,6 +12,7 @@
     ./spicetify.nix
     ./session-variables.nix
     #./alacritty.nix
+    ./neovim.nix
   ];
 
   home.username = "slong";
@@ -54,6 +55,8 @@
     net-snmp
     burpsuite
     alacritty
+    ansible
+    ansible-lint
   ];
 
   # zsh
@@ -68,19 +71,6 @@
       plugins = ["git"];
       theme = "af-magic";
     };
-  };
-
-  # neovim
-
-  programs.neovim = {
-    enable = true;
-    extraConfig = ''
-      set number
-      set relativenumber
-      set guicursor=a:block
-      set smartindent
-      set autoindent
-    '';
   };
   
 }

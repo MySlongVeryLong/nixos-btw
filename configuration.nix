@@ -141,6 +141,9 @@
     remmina
     nsxiv
     kdePackages.kleopatra
+    cryptomator
+    qbittorrent
+    gimp
   ];
 
   nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
